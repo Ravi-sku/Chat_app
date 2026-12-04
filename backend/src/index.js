@@ -1,10 +1,21 @@
 import express from "express"
 import { authroute } from "./routes/auth.route.js";
+import dotenv from 'dotenv'
+import {connectDB}from './lib/db.js'
+import cookieParser from 'cookie-parser'
+
+
+dotenv.config()
+const PORT=process.env.PORT
 
 const app=express()
+app.use(cookieParser())
+app.use(express.json())
+
 
 app.use('/api/auth',authroute)
 
-app.listen(5000,()=>{
-    console.log(`app is running on port 5000`);
+app.listen(PORT,()=>{
+    console.log(`app is running on port ${PORT}`);
+    connectDB()
 })

@@ -1,0 +1,26 @@
+MongoDB – Copy Data Between Databases (Mini Notes)
+Goal: test.user → CHAT_APP.user
+1. Open MongoDB Atlas → Data Explorer.
+2. Open source DB: test → user collection.
+3. Go to Aggregations tab.
+4. Add Stage → $merge.
+5. Paste this configuration:
+{
+  into: {
+    db: "CHAT_APP",
+    coll: "user"
+  },
+  on: "_id",
+  whenMatched: "replace",
+  whenNotMatched: "insert"
+}
+
+
+6. Keep Stage Enabled.
+7. Click Run Pipeline.
+8. Verify data in CHAT_APP → user.
+Remember these keywords
+- $match: {} → Select all documents.
+- $merge → Copy/merge into another collection.
+- whenMatched: "replace" → Replace matching document.
+- whenNotMatched: "insert" → Insert new document.
