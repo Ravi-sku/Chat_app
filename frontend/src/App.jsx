@@ -1,33 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect } from 'react'
+import Navbar from './component/Navbar'
+import { Routes , Route, Navigate } from 'react-router'
+import Homepage from './pages/Homepage'
+import SignUp from './pages/SignUp.jsx'
+import Login from './pages/Login.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import SettingPage from './pages/SettingPage.jsx'
+import { useAuthStore } from './store/useAuthStore.js'
 
-function App() {
-  const [count, setCount] = useState(0)
 
+const App = () => {
+  // const {authUser,checkAuth}=useAuthStore()
+  // useEffect(()=>{
+  //   checkAuth()
+  // },[checkAuth])
+  // console.log(authUser);
+  
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <Navbar/>
+    <Routes>
+      {/* <Route path='/' element={authUser ? <Homepage/> : <Navigate to='/login'/>}/> */}
+      <Route path='/login' element={  <Login/>  }/>
+      {/* <Route path='/signUp' element={!authUser ? <SignUp/> : <Navigate to='/'/>} /> */}
+      <Route path='/setting' element={<SettingPage/>} />
+      {/* <Route path='/profile' element={authUser ? <ProfilePage/> : <Navigate to='/login'/>} /> */}
+    </Routes>
     </>
   )
 }
