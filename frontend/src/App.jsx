@@ -7,24 +7,26 @@ import Login from './pages/Login.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import SettingPage from './pages/SettingPage.jsx'
 import { useAuthStore } from './store/useAuthStore.js'
+import { Toaster } from 'react-hot-toast'
 
 
 const App = () => {
-  // const {authUser,checkAuth}=useAuthStore()
-  // useEffect(()=>{
-  //   checkAuth()
-  // },[checkAuth])
-  // console.log(authUser);
+  const {authUser,checkAuth}=useAuthStore()
+  useEffect(()=>{
+    checkAuth()
+  },[checkAuth])
+
   
   return (
     <>
+     <Toaster />
     <Navbar/>
     <Routes>
-      {/* <Route path='/' element={authUser ? <Homepage/> : <Navigate to='/login'/>}/> */}
-      <Route path='/login' element={  <Login/>  }/>
-      {/* <Route path='/signUp' element={!authUser ? <SignUp/> : <Navigate to='/'/>} /> */}
+      <Route path='/' element={authUser ? <Homepage/> : <Navigate to='/login'/>}/>
+      <Route path='/login' element={ !authUser ? <Login/> : <Navigate to='/'/> }/>
+      <Route path='/signUp' element={!authUser ? <SignUp/> : <Navigate to='/'/>} />
       <Route path='/setting' element={<SettingPage/>} />
-      {/* <Route path='/profile' element={authUser ? <ProfilePage/> : <Navigate to='/login'/>} /> */}
+      <Route path='/profile' element={authUser ? <ProfilePage/> : <Navigate to='/login'/>} />
     </Routes>
     </>
   )
