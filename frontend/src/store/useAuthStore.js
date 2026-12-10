@@ -2,12 +2,14 @@ import {create} from 'zustand'
 import {axiosInstance} from '../lib/axios.js'
 import toast from 'react-hot-toast'
 
-export const useAuthStore=create(function(set){
+export const useAuthStore=create(function(set,get){
     return{
         isCheckingAuth:true,
         isSigningUp:false,
         authUser:null,
-        checkAuth:async function () {
+        isloging:false,
+        isUpdating:false,
+checkAuth:async function () {
             try {
                 const res=await axiosInstance.get('/auth/check')
                 set({authUser:res.data})
@@ -17,7 +19,7 @@ export const useAuthStore=create(function(set){
             }
             finally{
                 set({isCheckingAuth:false})
-            }
+            }  
         },
 
 signUp: async (newUser) => {
@@ -62,9 +64,34 @@ logout: async()=>{
     } catch (error) {
         toast.error(error.response.data.message)
     }
-}
+},
 
-    }
+login:async(User)=>{
+  set({isloging:true})
+  try {
+   const res= await axiosInstance.post('/auth/login',User)
+   set({authUser:res.data})
+  } catch (error) {
+    toast.error(error.response.data.message || error.message)
+  }
+  finally{
+    set({isloging:false})
+  }
+},
+UpdateProfile:async(data)=>{
+  set({isUpdating:true})
+  try {
+    const res=await axiosInstance.put('/auth/update-profile',data)
+    set({authUser:res.data})
+    toast.success("Profile update successfully")
+  } catch (error) {
+    toast.error(error.response.data.message || error.message) 
+  }
+  finally{
+    set({isUpdating:false})
+  }
+}
+}
 })
 // export const useAuthStore=create((set,get)=>({
 //     count:0,

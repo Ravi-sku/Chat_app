@@ -1,44 +1,53 @@
 
 import React from "react";
-import { ArrowLeft, Settings, User, LogOut } from "lucide-react";
+import { Settings, User, LogOut, MessageSquare } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
   const {logout,authUser}=useAuthStore()
-  console.log((authUser));
+  const navigate=useNavigate()
   
   return (
-    <nav className="h-12 bg-[#17131f] text-white flex items-center justify-between px-4">
+    <nav className="sticky top-0 z-50 h-16 border-b border-base-300 bg-base-100/95 text-base-content backdrop-blur px-4 sm:px-6">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
 
       {/* Left Side */}
-      <div className="flex items-center gap-3">
-
-        <h1 className="text-sm font-bold text-violet-300">
+      <button
+        type="button"
+        className="flex items-center gap-2 rounded-lg px-1"
+        onClick={()=>navigate('/')}
+        aria-label="Go to chat"
+      >
+        <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-content">
+          <MessageSquare size={18} />
+        </span>
+        <h1 className="text-lg font-bold tracking-tight text-primary">
           Chatty
         </h1>
-      </div>
+      </button>
 
       {/* Right Side */}
-      <div className="flex items-center gap-6 text-xs text-gray-300">
+      <div className="flex items-center gap-1 sm:gap-2">
 
-        <button className="flex items-center gap-1 hover:text-white">
-          <Settings size={14} />
-          Settings
+        <button className="btn btn-ghost btn-sm gap-2" onClick={()=>navigate('/setting')}>
+          <Settings size={16} />
+          <span className="hidden sm:inline">Settings</span>
         </button>
-        {authUser && (<><button className="flex items-center gap-1 hover:text-white">
-          <User size={14} />
-          Profile
+        {authUser && (<><button className="btn btn-ghost btn-sm gap-2" onClick={()=>navigate('/profile')}>
+          <User size={16}  />
+          <span className="hidden sm:inline">Profile</span>
         </button>
 
-        <button className="flex items-center gap-1 hover:text-white" onClick={logout}>
-          <LogOut size={14} />
-          Logout
+        <button className="btn btn-ghost btn-sm gap-2" onClick={logout}>
+          <LogOut size={16} />
+          <span className="hidden sm:inline">Logout</span>
         </button>
         </> ) }
 
 
       </div>
-
+      </div>
     </nav>
   );
 };

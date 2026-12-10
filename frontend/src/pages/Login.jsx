@@ -10,15 +10,42 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import AuthImagePattern from "../component/AuthPattern";
+import { useAuthStore } from "../store/useAuthStore";
+import toast  from 'react-hot-toast'
+
+
 
 const LoginPage = () => {
   const [formData,setFormData]=useState({
     email:"",
     Password:""
   })
+  const {isloging,login}=useAuthStore()
   const [showPassword,setShowPassword]=useState(false)
+  const isValidform=()=>{
+      if(!formData.email.trim())  {
+      toast.error("email is required")
+      return  false
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))  {
+      toast.error("Please enter a valid email address")
+      return  false
+    };
+     if(!formData.Password.trim())  {
+      toast.error("password is required")
+      return  false
+    }
+    if(formData.Password.length<6)  {
+      toast.error("Password must be atleast 6 character")
+      return false}
+      return true
+  }
   const handleSubmit=(e)=>{
     e.preventDefault()
+    let success=isValidform()
+    if(success){
+      login(formData)
+    }
   }
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
@@ -112,8 +139,8 @@ const LoginPage = () => {
             </div>
 
             {/* Login Button */}
-            <button type="submit" className="btn btn-primary w-full">
-              Login
+            <button type="submit" className="btn btn-primary w-full" disabled={isloging}>
+              {isloging ? <Loader2 className='size-5 animate-spin'/> : "login"}
             </button>
 
           </form>
